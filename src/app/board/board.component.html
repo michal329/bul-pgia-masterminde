@@ -1,0 +1,45 @@
+<div class="game-wrapper">
+  <div class="game-container">
+    <h2>בול פגיעה (Mastermind)</h2>
+
+    <p>
+      נסו לנחש את הצבעים נכונים.
+      יש לכם {{ maxGuesses - guesses.length }} ניסיונות.
+    </p>
+
+    @if (isGameOver) {
+      <div class="game-over-overlay">
+        <div
+          class="game-over-card"
+          [class.win]="gameResultType === 'win'"
+          [class.lose]="gameResultType === 'lose'"
+        >
+          <h2>{{ gameResultMessage }}</h2>
+
+          @if (gameResultType === 'lose') {
+            <div class="secret-palette">
+              @for (c of secretCode; track $index) {
+                <span
+                  class="secret-swatch"
+                  [ngStyle]="{ 'background-color': c }"
+                  [attr.title]="c"
+                ></span>
+              }
+            </div>
+          }
+
+          <button (click)="resetGame()">שחק שוב</button>
+        </div>
+      </div>
+    }
+
+    <app-guess
+      (guessSubmitted)="handleGuess($event)"
+      [hidden]="isGameOver"
+    ></app-guess>
+
+    <hr />
+
+    <app-result [guessHistory]="guesses"></app-result>
+  </div>
+</div>

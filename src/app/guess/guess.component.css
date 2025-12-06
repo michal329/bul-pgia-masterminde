@@ -1,0 +1,70 @@
+.guess-input-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    padding: 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+
+.guess-slots {
+    display: flex;
+    gap: 15px;
+}
+
+.slot-circle {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: 3px solid #ccc;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+}
+
+.slot-circle.active {
+    border-color: #007bff;
+    transform: scale(1.1);
+}
+
+
+.color-palette {
+    display: flex;
+    gap: 10px;
+    padding: 10px;
+    border: 1px solid #eee;
+    border-radius: 6px;
+}
+
+.palette-swatch {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: transform 0.1s;
+}
+
+.palette-swatch:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 0 3px #007bff; 
+}
+
+.guess-button {
+    background-color: #007bff;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    transition: background-color 0.2s;
+}
+
+.guess-button:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+}

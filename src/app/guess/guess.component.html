@@ -1,0 +1,34 @@
+<div class="guess-input-container">
+  <div class="guess-slots">
+    @for (color of currentGuess; track $index) {
+      <div
+        class="slot-circle"
+        [class.active]="activeIndex === $index"
+        (click)="setActiveSlot($index)"
+        (click)="setActiveSlot($index)"
+        [style.background-color]="color === '' ? '#f0f0f0' : color"
+        [attr.title]="color === '' ? 'לחץ לבחירת צבע' : color"
+      ></div>
+    }
+  </div>
+
+  <button
+    class="guess-button"
+    (click)="submitGuess()"
+    [disabled]="!isInputValid()"
+  >
+    נחש!
+  </button>
+
+  <div class="color-palette">
+    @for (colorOption of colorPalette; track $index) {
+      <div
+        class="palette-swatch"
+        [style.background-color]="colorOption"
+        (click)="selectColor(colorOption)"
+        [class.selected]="currentGuess.includes(colorOption)"
+        [attr.title]="'בחר: ' + colorOption"
+      ></div>
+    }
+  </div>
+</div>

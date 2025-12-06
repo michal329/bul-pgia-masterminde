@@ -1,0 +1,33 @@
+<div class="history-container">
+
+  <div class="history-header">
+    <span class="header-index">#</span>
+    <span class="header-guess">הניחוש</span>
+    <span class="header-feedback">תוצאה</span>
+  </div>
+
+  @for (entry of guessHistory; track $index) {
+    <div class="guess-row">
+      <div class="guess-index">{{ $index}}</div>
+
+      <div class="guessed-colors">
+        @for (color of entry.guess; track $index) {
+          <div
+            class="result-peg"
+            [ngStyle]="{'background-color': color === '' ? '#f0f0f0' : color}"
+            [attr.title]="(color && color !== 'MATCHED') ? color : null"
+          ></div>
+        }
+      </div>
+
+      <div class="result-feedback">
+        @for (item of bullsArray(entry.bulls); track $index) {
+          <div class="feedback-peg bull" title="בול"></div>
+        }
+        @for (item of hitsArray(entry.hits); track $index) {
+          <div class="feedback-peg hit" title="פגיעה"></div>
+        }
+      </div>
+    </div>
+  }
+</div>

@@ -1,0 +1,20 @@
+body {
+    background-color: #f4f7f6; /* רקע עדין */
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center; /* ממקם במרכז אופקית */
+    align-items: flex-start; /* מתחיל מלמעלה */
+    min-height: 100vh;
+    margin: 0;
+    padding-top: 50px;
+}
+
+.game-container { /* ב- board.component.html */
+    max-width: 500px;
+    width: 100%;
+    padding: 20px;
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
